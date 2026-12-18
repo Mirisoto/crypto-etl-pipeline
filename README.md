@@ -48,7 +48,7 @@ crypto-etl-pipeline/
 
 ```bash
 # 1. Clone the repository
-git clone [https://github.com/Mirisoto/crypto-etl-pipeline.git](https://github.com/TU_USUARIO/crypto-etl-pipeline.git)
+git clone [https://github.com/Mirisoto/crypto-etl-pipeline.git](https://github.com/Mirisoto/crypto-etl-pipeline.git)
 cd crypto-etl-pipeline
 
 # 2. Create and activate virtual environment
