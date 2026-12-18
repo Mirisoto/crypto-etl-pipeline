@@ -1,0 +1,42 @@
+name: Daily Crypto ETL Pipeline
+
+on:
+  schedule:
+    # Se ejecuta automáticamente todos los días a las 08:00 UTC
+    - cron: "0 8 * * *"
+  workflow_dispatch: # Permite ejecutarlo manualmente con un botón en GitHub
+
+permissions:
+  contents: write
+
+jobs:
+  run-etl:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run data quality tests
+        run: python -m pytest
+
+      - name: Run ETL pipeline
+        run: python src/main.py
+
+      - name: Commit updated DuckDB database
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add data/processed/crypto_market.duckdb
+          git diff --staged --quiet || git commit -m "chore: update daily crypto market data"
+          git push
