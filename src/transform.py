@@ -88,6 +88,9 @@ def transform_crypto_data(extracted_at: str, raw_records: list[dict]) -> pd.Data
         df["volume_24h_usd"] / df["market_cap_usd"]
     ).round(4)
 
+    # 4. Rango precio 24h
+    df["is_positive_24h"] = df["price_change_24h_pct"] > 0
+
     # Metadatos de fecha para el histórico en SQL
     extracted_dt = pd.to_datetime(extracted_at, utc=True)
     df["extracted_at_utc"] = extracted_dt
@@ -107,4 +110,4 @@ def run_transform(file_path: Path | None = None) -> pd.DataFrame:
 
 if __name__ == "__main__":
     clean_df = run_transform()
-    print(clean_df[["symbol", "price_usd", "volatility_24h_pct", "volume_to_mcap_ratio"]])
+    print(clean_df[["symbol", "price_usd", "volatility_24h_pct", "volume_to_mcap_ratio","is_positive_24h"]])

@@ -16,7 +16,7 @@ logger = logging.getLogger(__name__)
 # Constantes de configuración
 COINGECKO_URL = "https://api.coingecko.com/api/v3/coins/markets"
 RAW_DATA_DIR = Path("data/raw")
-DEFAULT_COINS = ["bitcoin", "ethereum", "solana", "binancecoin", "cardano", "ripple"]
+DEFAULT_COINS = ["bitcoin", "ethereum", "solana", "binancecoin", "cardano", "ripple", "dogecoin"]
 
 
 def fetch_crypto_data(

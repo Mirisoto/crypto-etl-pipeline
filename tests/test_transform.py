@@ -51,3 +51,4 @@ def test_transform_calculates_financial_metrics():
     assert df.loc[0, "volatility_24h_pct"] == 4.55
     assert df.loc[0, "volume_to_mcap_ratio"] == 0.025
     assert not pd.isna(df.loc[0, "snapshot_date"])
+    assert df.loc[0,"is_positive_24h"] == True
